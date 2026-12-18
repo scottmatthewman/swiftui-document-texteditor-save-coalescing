@@ -9,15 +9,12 @@ import SwiftUI
 
 struct ContentView: View {
     @Bindable var document: swiftui_document_texteditor_save_coalescingDocument
-    @Environment(\.undoManager) private var undoManager
 
+    // The template's `onChange` undo registration is removed. `TextEditor`
+    // registers its own undo, and the template's code gives incorrect undo
+    // (FB26036323).
     var body: some View {
         TextEditor(text: $document.text)
-            .onChange(of: document.text) { oldValue, _ in
-                undoManager?.registerUndo(withTarget: document) { document in
-                    document.text = oldValue
-                }
-            }
             .font(.system(size: 16, weight: .regular, design: .monospaced))
     }
 }
