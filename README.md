@@ -1,6 +1,6 @@
 # SwiftUI Document: typing after a save does not mark a TextEditor document as edited
 
-Apple Feedback: **FB-pending**
+Apple Feedback: **FB26039275**
 
 In a document app that uses the SwiftUI `Document` protocol and `TextEditor`, typing that continues after a save does not mark the document as edited. Autosave does not write the new text, so a quit or a crash loses it.
 
