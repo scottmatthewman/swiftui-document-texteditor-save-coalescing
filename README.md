@@ -4,7 +4,7 @@ Apple Feedback: **FB-pending**
 
 In a document app that uses the SwiftUI `Document` protocol and `TextEditor`, typing that continues after a save does not mark the document as edited. Autosave does not write the new text, so a quit or a crash loses it.
 
-This project is the macOS **Document App** template from Xcode 27, with one change: the `onChange` undo registration in `ContentView.swift` is removed. `TextEditor` registers its own undo, and the template's code gives incorrect undo (FB26036323, [swiftui-document-texteditor-undo](https://github.com/scottmatthewman/swiftui-document-texteditor-undo)). With the template's code, each keystroke registers its own undo action, which hides this problem.
+This project is the macOS **Document App** template from Xcode 27, with one change: the `onChange` undo registration in `ContentView.swift` is removed. `TextEditor` registers its own undo, and the template's code gives incorrect undo (FB26036323, [swiftui-document-texteditor-undo](https://github.com/scottmatthewman/swiftui-document-texteditor-undo)). The unchanged template hides this problem. Its `onChange` code registers a new undo action for each keystroke, so typing after a save still marks the document as edited. This was checked: with the template's code restored, the title shows "Edited" after step 4 below.
 
 ## Environment
 
